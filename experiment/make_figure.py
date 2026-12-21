@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / 'experiment' / 'results'
 rows = list(csv.DictReader((RESULTS / 'summary.csv').open()))
 lookup = {(row['scenario'], row['strategy']): row for row in rows}
-scenarios = [('uniform', 'Равномерная'), ('zipf', 'Zipf'),
+scenarios = [('uniform', 'Равномерный'), ('zipf', 'Распределение Ципфа'),
              ('shift', 'Смена профиля'), ('heterogeneous', 'Разные узлы')]
-labels = {'count': 'Count', 'qps': 'QPS', 'work': 'Work', 'cost': 'Cost'}
+labels = {'count': 'Счёт', 'qps': 'Частота операций', 'work': 'Занятость', 'cost': 'Стоимость'}
 
 figure, axes = plt.subplots(1, 3, figsize=(7.5, 2.15), layout='constrained')
 styles = [('qps', '#2563a6', 'o'), ('work', '#8d5c99', 's'), ('cost', '#13795b', '^')]
